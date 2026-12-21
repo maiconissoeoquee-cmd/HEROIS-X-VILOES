@@ -1,50 +1,81 @@
 # HERÓIS × VILÕES
 
-Projeto de jogo de luta para Android. Direção definida: combate lateral 2D com personagens 3D, visual cinematográfico e elenco masculino.
+Jogo de luta **2.5D para Android**: combate lateral, personagens e arenas em 3D, elenco masculino e apresentação cinematográfica.
 
-> **Estado atual:** repositório público criado, estrutura inicial e auditoria publicados. Ainda não é uma versão jogável e ainda não existe APK.
+> **Estado atual:** projeto Godot 4.8 criado e primeiro núcleo de combate enviado para a branch main. A cena inicial está configurada para Superman contra Hulk, com arena 3D procedural, movimento lateral, pulo, soco, chute, especial, defesa, CPU, HUD e controles de toque. O smoke test e a importação dos modelos ainda precisam passar no CI e a aparência precisa ser conferida no Android. **Ainda não existe APK validado.**
 
-## Situação dos modelos
+## Tecnologia escolhida
 
-Os 10 arquivos GLB do ZIP enviado foram verificados estruturalmente como glTF 2.0. **Os arquivos binários ainda não foram adicionados ao GitHub**; a pasta `assets/characters/` contém apenas um marcador. O inventário e a auditoria já estão no repositório.
+- Godot 4.8 stable e GDScript.
+- GLB / glTF 2.0 para personagens 3D.
+- Renderer Compatibility para priorizar compatibilidade Android.
+- Combate no eixo X, profundidade travada e câmera lateral em perspectiva.
+- Projeto em paisagem, resolução lógica inicial 1280 × 720.
 
-| Personagem | Arquivo original | Tamanho | Esqueleto (skins) | Animações |
-|---|---|---:|---:|---:|
-| Batman | `batman.glb` | 10,6 MiB | 0 | 0 |
-| Capitão América | `captain_americatexturedrigged.glb` | 4,1 MiB | 1 | 0 |
-| Deadpool | `deadpool_-_high_3d_ploy_ready_for_games.glb` | 21,0 MiB | 0 | 0 |
-| Gavião Arqueiro | `hawkeye_-_marvel_rivals.glb` | 21,7 MiB | 1 | 0 |
-| Hulk | `hulk_rigged.glb` | 15,5 MiB | 3 | 1 |
-| Coringa | `joker_textured_rigged.glb` | 2,3 MiB | 1 | 6 |
-| Superman | `superman_textured_rigged.glb` | 1,5 MiB | 1 | 13 |
-| Homem-Aranha | `the_amazing_spider-man_2_spider-man.glb` | 27,5 MiB | 1 | 0 |
-| Flash | `the_flash_rigged_hatchxr.glb` | 1,5 MiB | 1 | 12 |
-| Thor | `thortexturedrigged.glb` | 2,1 MiB | 1 | 0 |
+Godot 4.8 stable foi publicado em 10 de dezembro de 2026. A documentação oficial confirma suporte a GLB/glTF 2.0 e exportação para Android:
+- [Godot 4.8 stable](https://godotengine.org/download/archive/4.8-stable/)
+- [Formatos 3D disponíveis](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_3d_scenes/available_formats.html)
+- [Exportação Android](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_android.html)
 
-**Atenção:** ter um objeto `skin` não garante que o rig esteja pronto para o nosso sistema de luta. Batman e Deadpool vieram sem skin e precisarão de rigging. Vários modelos com skin não incluem clips de animação.
+## Primeiro combate
 
-## Personagens ainda ausentes do ZIP
+- Superman controlado pelo jogador.
+- Hulk controlado pela CPU.
+- Arena 3D criada por código: plataforma, skyline, iluminação e câmera.
+- Movimento lateral, salto, soco, chute, especial e defesa.
+- Dano por alcance e direção, barras de vida, cronômetro, vitória e reinício.
+- Botões de toque e controles de teclado para teste.
 
-- Homem de Ferro
-- Wolverine
-- Aquaman
-- Pantera Negra
+### Controles
 
-## Estrutura inicial
+| Ação | Teclado | Tela |
+|---|---|---|
+| Mover | A/D ou setas | ◀ ▶ |
+| Pular | W / Espaço | PULO |
+| Soco | J | SOCO |
+| Chute | K | CHUTE |
+| Especial | U | ESPECIAL |
+| Defesa | L (segurar) | DEFESA (segurar) |
 
-- `assets/characters/` — destino dos modelos 3D (os binários ainda não foram enviados ao GitHub).
-- `docs/asset-audit.md` — auditoria estrutural dos arquivos.
-- `docs/roadmap.md` — etapas até o primeiro beta.
-- `scenes/`, `scripts/`, `tests/` — áreas reservadas para a implementação.
+## Modelos 3D incluídos
 
-## Próximas etapas
+Os nove GLBs abaixo foram confirmados em assets/characters:
 
-1. Transferir os modelos para `assets/characters/`.
-2. Abrir cada GLB num renderizador para conferir aparência, escala, orientação e materiais.
-3. Corrigir rigging e retargeting dos personagens que precisarem.
-4. Criar arena lateral, câmera, animações de combate, hitboxes, HUD e controles Android.
-5. Testar o projeto e configurar exportação APK.
+| Personagem | Arquivo |
+|---|---|
+| Batman | batman.glb |
+| Capitão América | captain_americatexturedrigged.glb |
+| Deadpool | deadpool_-_high_3d_ploy_ready_for_games.glb |
+| Gavião Arqueiro | hawkeye_-_marvel_rivals.glb |
+| Hulk | hulk_rigged.glb |
+| Coringa | joker_textured_rigged.glb |
+| Superman | superman_textured_rigged.glb |
+| Flash | the_flash_rigged_hatchxr.glb |
+| Thor | thortexturedrigged.glb |
 
-## Licenças e uso
+**Homem-Aranha foi excluído por decisão do usuário.** O projeto não depende desse arquivo.
 
-Os arquivos foram fornecidos no ZIP pelo usuário. A licença de cada modelo e a autorização para redistribuir personagens de Marvel/DC não foram verificadas. Antes de publicar ou monetizar o jogo, confirme as licenças dos modelos e os direitos necessários sobre os personagens.
+## Abrir o projeto
+
+1. Instale Godot 4.8 Standard (não precisa da versão .NET).
+2. Baixe o ZIP deste repositório e extraia.
+3. Abra project.godot no Godot.
+4. Aguarde a importação dos arquivos GLB.
+5. Execute com F6/F5 ou pelo botão Play.
+
+## Validação automatizada
+
+O workflow em .github/workflows/validate.yml importa os recursos com Godot headless e executa tests/smoke_test.gd para conferir a cena, os nós dos lutadores e os caminhos do Superman e Hulk.
+
+## Limitações conhecidas
+
+- A importação dos GLBs e a execução do primeiro combate ainda precisam passar no CI.
+- Escala, orientação, materiais e enquadramento de Superman e Hulk precisam de inspeção visual.
+- Os outros sete modelos ainda não têm seleção e integração completa.
+- As poses de ataque atuais são feedback procedural; não são animações finais de combate nem um sistema de frame data.
+- Batman e Deadpool vieram sem skin e precisam de rigging para animação esquelética.
+- Vários modelos com skin não têm clips de luta.
+- Ainda não há fatalities, campanha, multiplayer ou APK validado.
+- Licenças dos modelos e direitos dos personagens não foram verificados para redistribuição ou monetização.
+
+Consulte docs/roadmap.md, docs/technical-design.md e docs/asset-audit.md.

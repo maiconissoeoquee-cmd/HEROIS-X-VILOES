@@ -1,6 +1,6 @@
 # Auditoria dos modelos 3D recebidos
 
-Verificação feita diretamente no conteúdo dos GLBs: assinatura `glTF`, versão 2 e tamanho declarado no cabeçalho compatível com o tamanho real. O inventário abaixo conta meshes, nodes, skins, animations, materials e images declarados no JSON glTF.
+O inventário abaixo mantém os dados do ZIP original e reflete a decisão do usuário de não usar Homem-Aranha. Nove GLBs estão no diretório assets/characters/.
 
 | Arquivo | Meshes | Nodes | Skins | Animações | Materiais | Imagens |
 |---|---:|---:|---:|---:|---:|---:|
@@ -11,22 +11,26 @@ Verificação feita diretamente no conteúdo dos GLBs: assinatura `glTF`, versã
 | hulk_rigged.glb | 115 | 3884 | 3 | 1 | 12 | 0 |
 | joker_textured_rigged.glb | 1 | 67 | 1 | 6 | 1 | 1 |
 | superman_textured_rigged.glb | 2 | 69 | 1 | 13 | 1 | 1 |
-| the_amazing_spider-man_2_spider-man.glb | 7 | 80 | 1 | 0 | 7 | 8 |
 | the_flash_rigged_hatchxr.glb | 2 | 78 | 1 | 12 | 2 | 2 |
 | thortexturedrigged.glb | 5 | 132 | 1 | 0 | 5 | 4 |
 
-## Limites desta auditoria
+## Excluído por decisão do usuário
 
-- A validação estrutural não substitui abrir cada modelo num renderizador.
-- O número de skins indica estruturas de esqueleto no arquivo, mas não comprova que os pesos, nomes de ossos e proporções sejam compatíveis entre personagens.
-- Os modelos sem skins precisam de rigging para animação esquelética convencional.
-- Os modelos sem clips de animação ainda precisam de animações importadas, criadas ou retargeted.
-- Materiais e imagens existem no arquivo, mas ainda precisam ser verificados visualmente no renderer de destino.
-- Não foi feita verificação de licença ou titularidade dos modelos.
+O ZIP também continha the_amazing_spider-man_2_spider-man.glb (7 meshes, 80 nodes, 1 skin, 0 animations, 7 materials, 8 images). O usuário pediu para não usar Homem-Aranha, portanto ele não faz parte do elenco nem da dependência do projeto.
 
-## Riscos a resolver no primeiro ciclo
+## Limites e riscos
 
-1. Rigging do Batman e Deadpool.
-2. Retargeting/produção de animações para Capitão América, Gavião Arqueiro, Homem-Aranha e Thor.
-3. Conferência dos materiais e texturas embutidas, principalmente nos arquivos com imagens ausentes no JSON.
-4. Padronização de escala, origem, eixo frontal e nomenclatura dos ossos.
+- A validação estrutural não substitui abrir cada modelo no renderizador.
+- Ter uma skin não comprova pesos, nomes de ossos ou proporções compatíveis.
+- Batman e Deadpool vieram sem skin e precisam de rigging para animação esquelética.
+- Vários modelos com skin não incluem clips de combate.
+- Materiais, texturas e direção frontal ainda precisam ser verificados dentro do Godot.
+- Hulk tem 115 meshes e 3.884 nodes no inventário; o custo de importação e renderização precisa de medição.
+- A licença e os direitos de redistribuição dos modelos/personagens não foram verificados.
+
+## Ordem da conferência visual
+
+1. Superman e Hulk, porque formam o primeiro combate.
+2. Escala, origem, eixo frontal e materiais dos demais modelos.
+3. Rigging de Batman e Deadpool.
+4. Retarget/produção de animações de luta para o elenco.
