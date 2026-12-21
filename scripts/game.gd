@@ -58,13 +58,13 @@ func _update_player_input() -> void:
 	var right_held := Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT) or _touch_axis > 0.1
 	player.set_move_axis(float(right_held) - float(left_held))
 	player.set_blocking(Input.is_key_pressed(KEY_L) or _touch_block)
-	var difference := enemy.global_position.x - player.global_position.x
+	var difference: float = enemy.global_position.x - player.global_position.x
 	player.set_facing(signf(difference))
 	enemy.set_facing(-signf(difference))
 
 func _update_cpu(delta: float) -> void:
 	_cpu_attack_timer = maxf(0.0, _cpu_attack_timer - delta)
-	var difference := player.global_position.x - enemy.global_position.x
+	var difference: float = player.global_position.x - enemy.global_position.x
 	var distance := absf(difference)
 	enemy.set_move_axis(signf(difference) if distance > 1.62 else 0.0)
 	if distance < 2.35 and _cpu_attack_timer <= 0.0:
@@ -95,7 +95,7 @@ func _on_hit_attempt(attacker: Fighter, damage: int, reach: float) -> void:
 	var target = enemy if attacker == player else player
 	var distance := absf(target.global_position.x - attacker.global_position.x)
 	var same_lane := absf(target.global_position.z - attacker.global_position.z) < 1.0
-	var facing_target := attacker.facing * (target.global_position.x - attacker.global_position.x) > 0.0
+	var facing_target: bool = attacker.facing * (target.global_position.x - attacker.global_position.x) > 0.0
 	if distance <= reach + 0.42 and same_lane and facing_target:
 		target.apply_hit(damage, attacker.facing)
 
