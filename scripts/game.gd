@@ -179,8 +179,8 @@ func _build_stage() -> void:
 	camera.name = "FightCamera"
 	camera.position = Vector3(0.0, 3.45, 14.2)
 	camera.fov = 37.0
-	camera.look_at(Vector3(0.0, 1.25, 0.0), Vector3.UP)
 	add_child(camera)
+	camera.look_at(Vector3(0.0, 1.25, 0.0), Vector3.UP)
 	camera.current = true
 
 func _make_material(color: Color, metallic: float, roughness: float) -> StandardMaterial3D:

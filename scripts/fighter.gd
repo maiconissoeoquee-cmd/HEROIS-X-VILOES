@@ -162,6 +162,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = move_toward(velocity.x, axis * (4.8 if is_player else 3.65), 28.0 * delta)
 	velocity.z = 0.0
 	move_and_slide()
+	global_position.x = clampf(global_position.x, -7.0, 7.0)
 	if _attack_time > 0.0:
 		_attack_time = maxf(0.0, _attack_time - delta)
 		if not _attack_resolved and _attack_time <= 0.18:
