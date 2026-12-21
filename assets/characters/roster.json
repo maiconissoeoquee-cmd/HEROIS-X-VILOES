@@ -1,0 +1,17 @@
+{
+  "project": "HERÓIS × VILÕES",
+  "excluded_by_user": ["the_amazing_spider-man_2_spider-man.glb"],
+  "fighters": [
+    {"id":"batman","name":"Batman","file":"batman.glb"},
+    {"id":"captain_america","name":"Capitão América","file":"captain_americatexturedrigged.glb"},
+    {"id":"deadpool","name":"Deadpool","file":"deadpool_-_high_3d_ploy_ready_for_games.glb"},
+    {"id":"hawkeye","name":"Gavião Arqueiro","file":"hawkeye_-_marvel_rivals.glb"},
+    {"id":"hulk","name":"Hulk","file":"hulk_rigged.glb"},
+    {"id":"joker","name":"Coringa","file":"joker_textured_rigged.glb"},
+    {"id":"superman","name":"Superman","file":"superman_textured_rigged.glb"},
+    {"id":"flash","name":"Flash","file":"the_flash_rigged_hatchxr.glb"},
+    {"id":"thor","name":"Thor","file":"thortexturedrigged.glb"}
+  ],
+  "initial_match":{"player":"superman","opponent":"hulk"},
+  "notes":["Spider-Man is excluded at the user's request.","Batman and Deadpool require skeletal rigging before full combat animation."]
+}
